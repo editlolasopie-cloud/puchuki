@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For You, My Love</title>
+  <meta name="theme-color" content="#f6e8f1" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style>
+    :root{
+      --rose:#f7c6d8;
+      --pearl:#fbf7ff;
+      --lav:#e7dcff;
+      --mint:#dff7f1;
+      --gold:#d6b06a;
+      --rgold:#d79aa6;
+      --ink:#271a2c;
+      --shadow: 0 18px 60px rgba(22,10,26,.12);
+      --shadow2: 0 12px 30px rgba(22,10,26,.10);
+      --glow: 0 0 0 1px rgba(214,176,106,.35), 0 18px 60px rgba(214,176,106,.15);
+    }
+
+    @font-face{
+      font-family:"Cinzel";
+      src: url("https://fonts.gstatic.com/s/cinzel/v23/8vIJ7ww63mVu7gt79mT7KQ.woff2") format("woff2");
+      font-display: swap;
+    }
+    @font-face{
+      font-family:"Cormorant";
+      src: url("https://fonts.gstatic.com/s/cormorantgaramond/v20/co3YmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2") format("woff2");
+      font-display: swap;
+    }
+    @font-face{
+      font-family:"Inter";
+      src: url("https://fonts.gstatic.com/s/inter/v13/UcCO3FwrK3iLTcviYwY.woff2") format("woff2");
+      font-display: swap;
+    }
+
+    html{scroll-behavior:smooth;}
+    body{
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: rgba(39,26,44,.92);
+      background: radial-gradient(1200px 900px at 15% 10%, rgba(247,198,216,.55), transparent 60%),
+                  radial-gradient(1000px 700px at 70% 20%, rgba(231,220,255,.65), transparent 60%),
+                  radial-gradient(1000px 700px at 55% 90%, rgba(223,247,241,.60), transparent 55%),
+                  linear-gradient(180deg, rgba(251,247,255,.92), rgba(246,232,241,.92));
+      overflow-x:hidden;
+    }
+
+    /* Subtle animated background shimmer */
+    .bg-veil{
+      position: fixed;
+      inset: -20vmax;
+      background:
+        radial-gradient(45vmax 35vmax at 20% 20%, rgba(214,176,106,.16), transparent 60%),
+        radial-gradient(35vmax 30vmax at 70% 30%, rgba(215,154,166,.18), transparent 62%),
+        radial-gradient(40vmax 35vmax at 55% 80%, rgba(255,255,255,.35), transparent 65%);
+      filter: blur(12px);
+      opacity: .85;
+      animation: drift 18s ease-in-out infinite alternate;
+      pointer-events: none;
+      z-index: 0;
+    }
+    @keyframes drift{
+      0%{transform: translate3d(-1.5%, -1%, 0) scale(1.02) rotate(-.3deg)}
+      100%{transform: translate3d(1.5%, 1%, 0) scale(1.03) rotate(.3deg)}
+    }
+
+    /* Glass + luxury edges */
+    .glass{
+      background: linear-gradient(180deg, rgba(255,255,255,.78), rgba(255,255,255,.58));
+      border: 1px solid rgba(214,176,106,.22);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .glass-strong{
+      background: linear-gradient(180deg, rgba(255,255,255,.84), rgba(255,255,255,.60));
+      border: 1px solid rgba(214,176,106,.28);
+      box-shadow: var(--glow);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .lux-title{
+      font-family: Cinzel, ui-serif, Georgia, serif;
+      letter_spacing: .08em;
+    }
+    .lux-serif{font-family: Cormorant, ui-serif, Georgia, serif;}
+
+    .gold-line{
+      height:1px;
+      background: linear-gradient(90deg, transparent, rgba(214,176,106,.75), transparent);
+    }
+
+    .btn-lux{
+      position: relative;
+      border: 1px solid rgba(214,176,106,.35);
+      background: linear-gradient(180deg, rgba(255,255,255,.78), rgba(255,255,255,.52));
+      box-shadow: 0 10px 30px rgba(22,10,26,.10);
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+      overflow:hidden;
+      user-select:none;
+    }
+    .btn-lux::before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background: radial-gradient(120px 60px at var(--mx, 20%) var(--my, 30%), rgba(214,176,106,.35), transparent 60%);
+      opacity:.0;
+      transition: opacity .25s ease;
+    }
+    .btn-lux:hover{transform: translateY(-1px) scale(1.01); box-shadow: 0 16px 50px rgba(22,10,26,.14); border-color: rgba(214,176,106,.55)}
+    .btn-lux:hover::before{opacity:.85;}
+    .btn-lux:active{transform: translateY(0) scale(.99)}
+
+    /* Card hover float */
+    .floaty{transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;}
+    .floaty:hover{transform: translateY(-4px); box-shadow: var(--glow); border-color: rgba(214,176,106,.55)}
+
+    /* Reveal animations */
+    .reveal{opacity:0; transform: translateY(14px);}
+    .reveal.in{opacity:1; transform: translateY(0); transition: opacity .9s ease, transform .9s ease;}
+
+    /* Shimmer for headings */
+    .shimmer{
+      background: linear-gradient(90deg, rgba(39,26,44,.92), rgba(214,176,106,.95), rgba(39,26,44,.92));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      background-size: 240% 100%;
+      animation: shimmer 8s ease-in-out infinite;
+    }
+    @keyframes shimmer{0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%}}
+
+    /* Soft vignette */
+    .vignette{
+      pointer-events:none;
+      position:fixed;
+      inset:0;
+      background: radial-gradient(circle at 50% 30%, transparent 30%, rgba(39,26,44,.06) 70%, rgba(39,26,44,.10) 100%);
+      z-index: 1;
+      mix-blend-mode: multiply;
+    }
+
+    /* Canvas layers */
+    #sparkles, #confetti{
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+    }
+    #confetti{z-index: 30;}
+
+    /* Top nav */
+    .topbar{position: sticky; top: 0; z-index: 20;}
+
+    /* Music toggle glow */
+    .pulse-dot{
+      width:8px;height:8px;border-radius:999px;
+      background: rgba(214,176,106,.9);
+      box-shadow: 0 0 0 0 rgba(214,176,106,.45);
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+    @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(214,176,106,.35)} 70%{box-shadow:0 0 0 10px rgba(214,176,106,0)} 100%{box-shadow:0 0 0 0 rgba(214,176,106,0)}}
+
+    /* Hidden surprise zone */
+    .secret{
+      position: relative;
+    }
+    .secret::after{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      border-radius: 999px;
+      background: radial-gradient(120px 60px at 50% 50%, rgba(214,176,106,.25), transparent 70%);
+      opacity:0;
+      transition: opacity .25s ease;
+      pointer-events:none;
+    }
+    .secret:hover::after{opacity:1;}
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce){
+      html{scroll-behavior:auto;}
+      .bg-veil{animation:none}
+      .shimmer{animation:none}
+      .pulse-dot{animation:none}
+      .reveal{opacity:1; transform:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-veil"></div>
+  <canvas id="sparkles"></canvas>
+  <canvas id="confetti"></canvas>
+  <div class="vignette"></div>
+
+  <header class="topbar">
+    <div class="mx-auto max-w-6xl px-4 pt-4">
+      <div class="glass rounded-2xl px-4 py-3 flex items-center justify-between">
+        <a href="#home" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-2xl flex items-center justify-center glass-strong border border-[rgba(214,176,106,.35)]">
+            <span class="text-[18px]">✦</span>
+          </div>
+          <div class="leading-tight">
+            <div class="lux-title text-xs tracking-[.26em] text-[rgba(39,26,44,.75)]">A LOVE LETTER</div>
+            <div class="lux-serif text-lg group-hover:opacity-90 transition">For You</div>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-2">
+          <a class="btn-lux rounded-full px-4 py-2 text-sm" href="#notes">Notes</a>
+          <a class="btn-lux rounded-full px-4 py-2 text-sm" href="#poem">Poem</a>
+          <a class="btn-lux rounded-full px-4 py-2 text-sm" href="#play">Play</a>
+          <a class="btn-lux rounded-full px-4 py-2 text-sm" href="#surprise">Surprise</a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <button id="musicBtn" class="btn-lux rounded-full px-4 py-2 text-sm flex items-center gap-2" aria-pressed="false" title="Play music">
+            <span class="pulse-dot" id="musicDot" style="display:none"></span>
+            <span id="musicLabel">Play</span>
+            <span class="lux-serif">♪</span>
+          </button>
+          <button id="muteSfxBtn" class="btn-lux rounded-full px-3 py-2 text-sm" aria-pressed="false" title="Toggle gentle chimes">Chime</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+    <!-- HERO -->
+    <section id="home" class="mx-auto max-w-6xl px-4 pt-10 md:pt-16">
+      <div class="grid lg:grid-cols-2 gap-6 items-stretch">
+        <div class="glass-strong rounded-3xl p-7 md:p-10 reveal">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl glass flex items-center justify-center border border-[rgba(214,176,106,.28)]">❦</div>
+            <div>
+              <div id="greeting" class="lux-title text-xs tracking-[.28em] text-[rgba(39,26,44,.72)]">Good evening, my love</div>
+              <div class="lux-serif text-2xl md:text-3xl leading-tight">
+                This is a little world I made—
+                <span class="shimmer">only for you.</span>
+              </div>
+            </div>
+          </div>
+          <div class="gold-line my-6"></div>
+
+          <p class="lux-serif text-lg md:text-xl text-[rgba(39,26,44,.85)] leading-relaxed">
+            If love had a texture, it would be this: soft, warm, and quietly glowing.
+            <span class="font-medium">Scroll</span> like you’re turning pages of a secret letter
+            and tap the little treasures you find.
+          </p>
+
+          <div class="mt-7 flex flex-wrap gap-3">
+            <button id="openFirstNote" class="btn-lux rounded-full px-5 py-3 text-sm md:text-base">
+              Open the first note
+            </button>
+            <a class="btn-lux rounded-full px-5 py-3 text-sm md:text-base" href="#notes">Explore the love notes</a>
+            <button id="sprinkle" class="btn-lux rounded-full px-5 py-3 text-sm md:text-base secret" title="A tiny sparkle follows your touch">
+              Sprinkle stardust
+            </button>
+          </div>
+
+          <div class="mt-7 text-xs text-[rgba(39,26,44,.65)]">
+            Tip: turn the music on when you’re ready—everything becomes softer.
+          </div>
+        </div>
+
+        <div class="glass rounded-3xl p-7 md:p-10 overflow-hidden reveal relative">
+          <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full" style="background:radial-gradient(circle at 30% 30%, rgba(214,176,106,.25), transparent 60%);"></div>
+          <div class="absolute -bottom-28 -left-24 w-80 h-80 rounded-full" style="background:radial-gradient(circle at 30% 30%, rgba(215,154,166,.28), transparent 60%);"></div>
+
+          <div class="relative">
+            <div class="lux-title text-xs tracking-[.28em] text-[rgba(39,26,44,.70)]">TODAY’S PROMISE</div>
+            <h2 class="lux-serif text-3xl md:text-4xl leading-tight mt-2">
+              You are safe with me.
+            </h2>
+            <p class="mt-4 lux-serif text-lg text-[rgba(39,26,44,.84)] leading-relaxed">
+              I’ll choose you in the quiet moments, in the loud ones, and in all the ordinary in-betweens.
+              I’m not here to impress you🩵 I’m here to <span class="font-medium">keep you</span>.
+            </p>
+
+            <div class="mt-7 grid sm:grid-cols-3 gap-3">
+              <div class="glass rounded-2xl p-4 floaty border border-[rgba(214,176,106,.18)]">
+                <div class="lux-title text-[11px] tracking-[.24em] text-[rgba(39,26,44,.68)]">SECURE</div>
+                <div class="lux-serif text-lg">Held gently</div>
+              </div>
+              <div class="glass rounded-2xl p-4 floaty border border-[rgba(214,176,106,.18)]">
+                <div class="lux-title text-[11px] tracking-[.24em] text-[rgba(39,26,44,.68)]">CHERISHED</div>
+                <div class="lux-serif text-lg">Seen fully</div>
+              </div>
+              <div class="glass rounded-2xl p-4 floaty border border-[rgba(214,176,106,.18)]">
+                <div class="lux-title text-[11px] tracking-[.24em] text-[rgba(39,26,44,.68)]">LUCKY</div>
+                <div class="lux-serif text-lg">Chosen always</div>
+              </div>
+            </div>
+
+            <div class="mt-7 flex flex-wrap gap-3">
+              <button id="heartRain" class="btn-lux rounded-full px-5 py-3 text-sm md:text-base">Send a thousand hearts</button>
+              <button id="softGlow" class="btn-lux rounded-full px-5 py-3 text-sm md:text-base">Turn the glow up</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOTES -->
+    <section id="notes" class="mx-auto max-w-6xl px-4 pt-14 md:pt-20">
+      <div class="flex items-end justify-between gap-4 reveal">
+        <div>
+          <div class="lux-title text-xs tracking-[.28em] text-[rgba(39,26,44,.70)]">LOVE NOTES</div>
+          <h3 class="lux-serif text-3xl md:text-4xl mt-2">Tap to reveal what I feel.</h3>
+        </div>
+        <button id="revealAll" class="btn-lux rounded-full px-4 py-2 text-sm">Reveal all</button>
+      </div>
+
+      <div class="mt-7 grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- cards injected by JS -->
+        <div id="noteGrid" class="contents"></div>
+      </div>
+    </section>
+
+    <!-- POEM -->
+    <section id="poem" class="mx-auto max-w-6xl px-4 pt-14 md:pt-20">
+      <div class="glass-strong rounded-3xl p-7 md:p-10 reveal relative overflow-hidden">
+        <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[42rem] h-[42rem] rounded-full" style="background:radial-gradient(circle at 50% 40%, rgba(231,220,255,.55), transparent 58%);"></div>
+        <div class="relative">
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <div class="lux-title text-xs tracking-[.28em] text-[rgba(39,26,44,.70)]">A SHORT POEM</div>
+              <h3 class="lux-serif text-3xl md:text-4xl mt-2">Pearl-light, rose-gold.</h3>
+            </div>
+            <button id="readAloud" class="btn-lux rounded-full px-4 py-2 text-sm">Read softly</button>
+          </div>
+
+          <div class="gold-line my-6"></div>
+
+          <div id="poemText" class="lux-serif text-xl md:text-2xl leading-relaxed text-[rgba(39,26,44,.88)]">
+            <p>In a world that rushes, you arrive like calm.</p>
+            <p class="mt-3">You turn the ordinary into something holy🌺</p>
+            <p class="mt-3">a glance, a laugh, a hand in mine🌙.</p>
+            <p class="mt-3">And if my life has a favorite sound,</p>
+            <p class="mt-3">it’s your name spoken gently,</p>
+            <p class="mt-3">as if the universe itself is smiling.</p>
+          </div>
+
+          <div class="mt-7 flex flex-wrap gap-3">
+            <button id="highlightLine" class="btn-lux rounded-full px-5 py-3 text-sm md:text-base">Touch the favorite line</button>
+            <button id="bookmark" class="btn-lux rounded-full px-5 py-3 text-sm md:text-base secret" title="There’s a hidden note">Bookmark this moment</button>
+          </div>
+
+          <div id="poemHint" class="mt-4 text-xs text-[rgba(39,26,44,.65)]"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLAY -->
+    <section id="play" class="mx-auto max-w-6xl px-4 pt-14 md:pt-20">
+      <div class="grid lg:grid-cols-2 gap-6 items-stretch">
+        <div class="glass rounded-3xl p-7 md:p-10 reveal">
+          <div class="lux-title text-xs tracking-[.28em] text-[rgba(39,26,44,.70)]">MINI LOVE QUIZ</div>
+          <h3 class="lux-serif text-3xl md:text-4xl mt-2">A tiny game, just us😁.</h3>
+          <p class="mt-4 lux-serif text-lg text-[rgba(39,26,44,.84)] leading-relaxed">
+            Answer three sweet questions. Each correct answer unlocks a special place in my heart❤️.
+          </p>
+
+          <div class="mt-7 space-y-4" id="quiz"></div>
+
+          <div class="mt-6 flex flex-wrap gap-3">
+            <button id="resetQuiz" class="btn-lux rounded-full px-5 py-3 text-sm md:text-base">Reset</button>
+            <button id="unlock" class="btn-lux rounded-full px-5 py-3 text-sm md:text-base secret">Unlock the secret</button>
+          </div>
+
+          <div id="quizResult" class="mt-4 text-sm text-[rgba(39,26,44,.72)]"></div>
+        </div>
+
+        <div class="glass-strong rounded-3xl p-7 md:p-10 reveal relative overflow-hidden">
+          <div class="absolute -right-24 -bottom-24 w-80 h-80 rounded-full" style="background:radial-gradient(circle at 35% 35%, rgba(214,176,106,.22), transparent 60%);"></div>
+          <div class="relative">
+            <div class="lux-title text-xs tracking-[.28em] text-[rgba(39,26,44,.70)]">CLICKABLE TREASURES</div>
+            <h3 class="lux-serif text-3xl md:text-4xl mt-2">Find the hidden messages.</h3>
+            <p class="mt-4 lux-serif text-lg text-[rgba(39,26,44,.84)] leading-relaxed">
+              Tap the charms below. Some reveal words, some trigger little magic.
+            </p>
+
+            <div class="mt-7 grid grid-cols-3 gap-3">
+              <button class="treasure btn-lux rounded-2xl p-5 text-2xl" data-message="I love the way you exist—softly, powerfully, completely🌟.">❤</button>
+              <button class="treasure btn-lux rounded-2xl p-5 text-2xl" data-message="If I could bottle a feeling🥺, it would be your laugh🤭">✦</button>
+              <button class="treasure btn-lux rounded-2xl p-5 text-2xl" data-message="You make my heart feel at home🐣.">❀</button>
+              <button class="treasure btn-lux rounded-2xl p-5 text-2xl" data-message="I’m proud of you always puchki🌻. Even on the days you doubt yourself🤎.">🎁</button>
+              <button class="treasure btn-lux rounded-2xl p-5 text-2xl" data-message="I choose you. Again. Again. Again🌷.">🕊</button>
+              <button class="treasure btn-lux rounded-2xl p-5 text-2xl" data-message="Come here let me love you gently✨.">💎</button>
+            </div>
+
+            <div id="treasureReveal" class="mt-6 glass rounded-2xl p-5 border border-[rgba(214,176,106,.20)] lux-serif text-lg text-[rgba(39,26,44,.88)] hidden"></div>
+
+            <div class="mt-6 text-xs text-[rgba(39,26,44,.65)]">Secret hint: try tapping the bookmark above, then come back here.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SURPRISE -->
+    <section id="surprise" class="mx-auto max-w-6xl px-4 pt-14 md:pt-20 pb-20">
+      <div class="glass rounded-3xl p-7 md:p-10 reveal relative overflow-hidden">
+        <div class="absolute -top-24 -left-24 w-80 h-80 rounded-full" style="background:radial-gradient(circle at 40% 40%, rgba(215,154,166,.28), transparent 62%);"></div>
+        <div class="absolute -bottom-28 right-0 w-[34rem] h-[34rem] rounded-full" style="background:radial-gradient(circle at 40% 40%, rgba(223,247,241,.55), transparent 60%);"></div>
+
+        <div class="relative">
+          <div class="lux-title text-xs tracking-[.28em] text-[rgba(39,26,44,.70)]">THE LAST PAGE</div>
+          <h3 class="lux-serif text-3xl md:text-5xl mt-2 leading-tight">
+            If you ever forget how loved you are—
+            <span class="shimmer">open this again.</span>
+          </h3>
+
+          <div class="gold-line my-6"></div>
+
+          <div class="grid lg:grid-cols-3 gap-4">
+            <div class="glass-strong rounded-2xl p-6 border border-[rgba(214,176,106,.20)] floaty">
+              <div class="lux-title text-[11px] tracking-[.24em] text-[rgba(39,26,44,.68)]">A NOTE FOR YOUR HEART</div>
+              <div class="lux-serif text-xl mt-2">You don’t have to be perfect. You only have to be you.</div>
+            </div>
+            <div class="glass-strong rounded-2xl p-6 border border-[rgba(214,176,106,.20)] floaty">
+              <div class="lux-title text-[11px] tracking-[.24em] text-[rgba(39,26,44,.68)]">A LITTLE VOW</div>
+              <div class="lux-serif text-xl mt-2">I’ll be your peace, your laughter, your steady place to land.</div>
+            </div>
+            <div class="glass-strong rounded-2xl p-6 border border-[rgba(214,176,106,.20)] floaty">
+              <div class="lux-title text-[11px] tracking-[.24em] text-[rgba(39,26,44,.68)]">A LUCKY TRUTH🥹</div>
+              <div class="lux-serif text-xl mt-2">Somehow, in this huge universe🌏 I found you.</div>
+            </div>
+          </div>
+
+          <div class="mt-8 flex flex-wrap gap-3">
+            <button id="finale" class="btn-lux rounded-full px-6 py-3 text-sm md:text-base">Make the sky celebrate</button>
+            <button id="copyLove" class="btn-lux rounded-full px-6 py-3 text-sm md:text-base">Copy a love line</button>
+            <a class="btn-lux rounded-full px-6 py-3 text-sm md:text-base" href="#home">Back to the beginning</a>
+          </div>
+
+          <div id="copyStatus" class="mt-4 text-xs text-[rgba(39,26,44,.65)]"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal -->
+  <div id="modal" class="fixed inset-0 z-[60] hidden">
+    <div class="absolute inset-0 bg-[rgba(20,10,22,.35)] backdrop-blur-[2px]"></div>
+    <div class="relative mx-auto max-w-xl px-4 h-full flex items-center">
+      <div class="glass-strong rounded-3xl p-7 md:p-9 w-full border border-[rgba(214,176,106,.28)]">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <div class="lux-title text-xs tracking-[.28em] text-[rgba(39,26,44,.70)]">FROM ME TO YOU</div>
+            <div id="modalTitle" class="lux-serif text-2xl md:text-3xl mt-2">A note</div>
+          </div>
+          <button id="closeModal" class="btn-lux rounded-full px-3 py-2 text-sm">Close</button>
+        </div>
+        <div class="gold-line my-6"></div>
+        <div id="modalBody" class="lux-serif text-xl leading-relaxed text-[rgba(39,26,44,.88)]"></div>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <button id="moreMagic" class="btn-lux rounded-full px-5 py-3 text-sm md:text-base secret">More magic</button>
+          <button id="saveMemory" class="btn-lux rounded-full px-5 py-3 text-sm md:text-base">Save this</button>
+        </div>
+        <div id="saveStatus" class="mt-4 text-xs text-[rgba(39,26,44,.65)]"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ---------- Helpers ----------
+    const $ = (q, el=document) => el.querySelector(q);
+    const $$ = (q, el=document) => Array.from(el.querySelectorAll(q));
+
+    function clamp(v, a, b){return Math.max(a, Math.min(b, v));}
+
+    // ---------- Time-based greeting ----------
+    (function(){
+      const h = new Date().getHours();
+      const greet = h < 12 ? "Good morning, my love" : h < 18 ? "Good afternoon, my love" : "Good evening, my love";
+      $('#greeting').textContent = greet;
+    })();
+
+    // ---------- Soft chime SFX (WebAudio) ----------
+    let sfxEnabled = true;
+    let audioCtx = null;
+    function ensureAudioCtx(){
+      if(!audioCtx){ audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }
+      if(audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function softChime(){
+      if(!sfxEnabled) return;
+      const ctx = ensureAudioCtx();
+      const t = ctx.currentTime;
+
+      const out = ctx.createGain();
+      out.gain.setValueAtTime(0.0001, t);
+      out.gain.exponentialRampToValueAtTime(0.12, t + 0.02);
+      out.gain.exponentialRampToValueAtTime(0.0001, t + 0.8);
+      out.connect(ctx.destination);
+
+      const freqs = [523.25, 659.25, 783.99];
+      freqs.forEach((f, i) => {
+        const o = ctx.createOscillator();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(f, t);
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.10/(i+1), t + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.65 + i*0.04);
+        o.connect(g); g.connect(out);
+        o.start(t + i*0.01);
+        o.stop(t + 0.75 + i*0.05);
+      });
+
+      // tiny sparkle noise
+      const bufSize = ctx.sampleRate * 0.12;
+      const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for(let i=0;i<bufSize;i++) data[i] = (Math.random()*2-1) * Math.exp(-i/(bufSize/7)) * 0.06;
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      const g2 = ctx.createGain();
+      g2.gain.setValueAtTime(0.0001, t);
+      g2.gain.exponentialRampToValueAtTime(0.06, t + 0.01);
+      g2.gain.exponentialRampToValueAtTime(0.0001, t + 0.12);
+      src.connect(g2); g2.connect(out);
+      src.start(t);
+    }
+
+    $('#muteSfxBtn').addEventListener('click', () => {
+      sfxEnabled = !sfxEnabled;
+      $('#muteSfxBtn').setAttribute('aria-pressed', String(!sfxEnabled));
+      $('#muteSfxBtn').textContent = sfxEnabled ? 'Chime' : 'Muted';
+      if(sfxEnabled) softChime();
+    });
+          // ---------- Background music (MP3) ----------
+    let musicOn = false;
+    const audioPlayer = new Audio('shriyan.mp3');
+    audioPlayer.loop = true;
+    audioPlayer.volume = 0.2;
+
+    function setMusic(on) {
+      if (on) {
+        audioPlayer.play().catch(e => console.log("Autoplay prevented:", e));
+      } else {
+        audioPlayer.pause();
+      }
+    }
+
+    function updateMusicUI() {
+      $('#musicLabel').textContent = musicOn ? 'Pause' : 'Play';
+      $('#musicBtn').setAttribute('aria-pressed', String(musicOn));
+      $('#musicDot').style.display = musicOn ? 'inline-block' : 'none';
+      $('#musicBtn').title = musicOn ? 'Pause music' : 'Play music';
+    }
+
+    $('#musicBtn').addEventListener('click', () => {
+      musicOn = !musicOn;
+      setMusic(musicOn);
+      updateMusicUI();
+      softChime();
+    });
+    updateMusicUI();
+    
+    // ---------- Mouse glow on buttons ----------
+    document.addEventListener('pointermove', (e) => {
+      const el = e.target.closest?.('.btn-lux');
+      if(!el) return;
+      const r = el.getBoundingClientRect();
+      const mx = ((e.clientX - r.left) / r.width) * 100;
+      const my = ((e.clientY - r.top) / r.height) * 100;
+      el.style.setProperty('--mx', mx+'%');
+      el.style.setProperty('--my', my+'%');
+    }, {passive:true});
+
+    // ---------- Reveal on scroll ----------
+    const io = new IntersectionObserver((entries)=>{
+      for(const ent of entries){
+        if(ent.isIntersecting){
+          ent.target.classList.add('in');
+          io.unobserve(ent.target);
+        }
+      }
+    }, {threshold: 0.12});
+    $$('.reveal').forEach(el => io.observe(el));
+
+    // ---------- Notes (interactive cards) ----------
+    const notes = [
+      {title:"The way you make life softer", body:"Even when the world feels sharp, you turn it into something gentle. Being with you is my favorite kind of calm.☄️"},
+      {title:"You are my luxury", body:"Not because of what you wear or do because your heart is rare. Loving you feels like holding something priceless.🌻"},
+      {title:"I’m proud of you", body:"For how you keep going. For how you care. For how you love. I see your effort especially the parts you think no one notices.😘"},
+      {title:"My favorite place", body:"Some people travel to find peace. I just reach for your hand.💫"},
+      {title:"When you doubt yourself", body:"Borrow my eyes. I’ll show you the brilliance you forget you carry.🪷"},
+      {title:"A small promise", body:"I will protect your softness. I will never use your love against you.🪸"},
+      {title:"I adore your smile", body:"It’s the kind that changes rooms. It’s the kind that makes me want to be better.💝"},
+      {title:"In every timeline", body:"I’d still find you. And I’d still be grateful🎀."},
+      {title:"You’re my favorite thought babiee", body:"When I think of the future, your name is the warmest part of it😭."}
+    ];
+
+    const noteGrid = $('#noteGrid');
+    const revealed = new Set(JSON.parse(localStorage.getItem('love_revealed') || '[]'));
+
+    function renderNotes(){
+      noteGrid.innerHTML = '';
+      notes.forEach((n, i) => {
+        const isOpen = revealed.has(i);
+        const card = document.createElement('button');
+        card.className = "glass rounded-3xl p-6 md:p-7 text-left floaty border border-[rgba(214,176,106,.18)] relative overflow-hidden";
+        card.setAttribute('data-idx', String(i));
+        card.innerHTML = `
+          <div class="absolute -top-24 -right-24 w-64 h-64 rounded-full" style="background:radial-gradient(circle at 30% 30%, rgba(214,176,106,.18), transparent 62%);"></div>
+          <div class="relative">
+            <div class="lux-title text-[11px] tracking-[.24em] text-[rgba(39,26,44,.70)]">NOTE ${String(i+1).padStart(2,'0')}</div>
+            <div class="lux-serif text-2xl mt-2">${n.title}</div>
+            <div class="gold-line my-4"></div>
+            <div class="lux-serif text-lg text-[rgba(39,26,44,.86)] leading-relaxed ${isOpen ? '' : 'blur-[6px] opacity-60 select-none'}" data-body>
+              ${n.body}
+            </div>
+            <div class="mt-4 text-xs text-[rgba(39,26,44,.65)]">${isOpen ? 'Tap to open in a letter' : 'Tap to reveal'}</div>
+          </div>
+        `;
+        card.addEventListener('click', () => {
+          if(!revealed.has(i)){
+            revealed.add(i);
+            localStorage.setItem('love_revealed', JSON.stringify(Array.from(revealed)));
+            softChime();
+            renderNotes();
+            sparkBurst(window.innerWidth*0.45, window.innerHeight*0.55, 22);
+            openModal(n.title, n.body);
+          }else{
+            softChime();
+            openModal(n.title, n.body);
+          }
+        });
+        noteGrid.appendChild(card);
+      });
+    }
+    renderNotes();
+
+    $('#revealAll').addEventListener('click', () => {
+      notes.forEach((_, i)=> revealed.add(i));
+      localStorage.setItem('love_revealed', JSON.stringify(Array.from(revealed)));
+      softChime();
+      renderNotes();
+      heartConfetti(140);
+      openModal('All the notes, unlocked', 'Because I don\'t want you to ever wonder what you mean to me. You are loved—fully, softly, and for real.');
+    });
+
+    // ---------- Modal ----------
+    function openModal(title, body){
+      $('#modalTitle').textContent = title;
+      $('#modalBody').textContent = body;
+      $('#saveStatus').textContent = '';
+      $('#modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal(){
+      $('#modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+    $('#closeModal').addEventListener('click', ()=>{ softChime(); closeModal();});
+    $('#modal').addEventListener('click', (e)=>{
+      if(e.target === $('#modal').firstElementChild){ softChime(); closeModal(); }
+    });
+
+    $('#saveMemory').addEventListener('click', async ()=>{
+      softChime();
+      const txt = `${$('#modalTitle').textContent}\n\n${$('#modalBody').textContent}`;
+      try{
+        await navigator.clipboard.writeText(txt);
+        $('#saveStatus').textContent = 'Saved to clipboard. Keep it close.';
+      }catch{
+        $('#saveStatus').textContent = 'Could not copy automatically—select and copy if you want to keep it.';
+      }
+    });
+
+    $('#moreMagic').addEventListener('click', ()=>{
+      softChime();
+      heartConfetti(90);
+      sparkleTrailOn(1600);
+    });
+
+    $('#openFirstNote').addEventListener('click', ()=>{
+      softChime();
+      const first = notes[0];
+      openModal(first.title, first.body);
+      location.hash = '#notes';
+    });
+
+    // ---------- Poem interactions ----------
+    $('#highlightLine').addEventListener('click', ()=>{
+      softChime();
+      const lines = $$('#poemText p');
+      const idx = 5; // "as if the universe itself is smiling."
+      lines.forEach(p => p.style.background = '');
+      lines[idx].style.background = 'linear-gradient(90deg, rgba(214,176,106,.25), rgba(247,198,216,.22), rgba(223,247,241,.22))';
+      lines[idx].style.borderRadius = '14px';
+      lines[idx].style.padding = '6px 10px';
+      lines[idx].style.display = 'inline-block';
+      $('#poemHint').textContent = 'That line is where my heart pauses.';
+      sparkBurst(window.innerWidth*0.5, window.innerHeight*0.45, 18);
+    });
+
+    let bookmarkTapped = false;
+    $('#bookmark').addEventListener('click', ()=>{
+      softChime();
+      bookmarkTapped = true;
+      $('#poemHint').textContent = 'Bookmark saved… now go tap a treasure. One of them changed.';
+      heartConfetti(70);
+    });
+
+    $('#readAloud').addEventListener('click', ()=>{
+      softChime();
+      const text = $$('#poemText p').map(p=>p.textContent).join(' ');
+      if(!('speechSynthesis' in window)){
+        openModal('Read softly', 'Your browser can’t read aloud here, but the poem is still yours.');
+        return;
+      }
+      const u = new SpeechSynthesisUtterance(text);
+      u.rate = 0.92;
+      u.pitch = 1.02;
+      u.volume = 0.85;
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(u);
+      $('#poemHint').textContent = 'Reading… (tap again to stop)';
+      $('#readAloud').textContent = 'Stop';
+      $('#readAloud').onclick = () => {
+        softChime();
+        window.speechSynthesis.cancel();
+        $('#poemHint').textContent = '';
+        $('#readAloud').textContent = 'Read softly';
+        $('#readAloud').onclick = null;
+        $('#readAloud').addEventListener('click', arguments.callee);
+      };
+    }, {once:true});
+
+    // ---------- Treasures ----------
+    $$('.treasure').forEach((btn, idx)=>{
+      btn.addEventListener('click', ()=>{
+        softChime();
+        const box = $('#treasureReveal');
+        let msg = btn.getAttribute('data-message');
+        if(bookmarkTapped && idx === 1){
+          msg = "Because you found the bookmark… here\'s the secret: you are my favorite kind of forever.";
+          btn.setAttribute('data-message', msg);
+        }
+        box.textContent = msg;
+        box.classList.remove('hidden');
+        sparkBurst((idx%3+1)/4*window.innerWidth, window.innerHeight*0.62, 20);
+      });
+    });
+
+    // ---------- Quiz ----------
+    const quizData = [
+      {
+        q: "What do I want you to feel with me?",
+        options: ["Impressed", "Safe", "Jealous"],
+        a: 1,
+        win: "Yes. Safe, seen, and held—always."
+      },
+      {
+        q: "When you\'re tired, what do you get from me?",
+        options: ["Pressure", "Gentleness", "Silence"],
+        a: 1,
+        win: "Gentleness is my love language for you."
+      },
+      {
+        q: "Finish this: I choose you…",
+        options: ["Only on weekends", "When it\'s easy", "Again and again"],
+        a: 2,
+        win: "Again and again. That\'s the whole point."
+      }
+    ];
+
+    const quizEl = $('#quiz');
+    let quizState = JSON.parse(localStorage.getItem('love_quiz') || 'null') || {answers: Array(quizData.length).fill(null)};
+
+    function renderQuiz(){
+      quizEl.innerHTML = '';
+      quizData.forEach((item, i)=>{
+        const wrap = document.createElement('div');
+        wrap.className = "glass rounded-2xl p-5 border border-[rgba(214,176,106,.18)]";
+        const chosen = quizState.answers[i];
+        wrap.innerHTML = `
+          <div class="lux-serif text-xl">${item.q}</div>
+          <div class="mt-4 flex flex-wrap gap-2" data-i="${i}"></div>
+          <div class="mt-3 text-sm text-[rgba(39,26,44,.70)]" data-feedback></div>
+        `;
+        const row = $('[data-i]', wrap);
+        item.options.forEach((opt, j)=>{
+          const b = document.createElement('button');
+          const active = chosen === j;
+          b.className = "btn-lux rounded-full px-4 py-2 text-sm" + (active ? " border-[rgba(214,176,106,.70)]" : "");
+          b.textContent = opt;
+          b.addEventListener('click', ()=>{
+            softChime();
+            quizState.answers[i] = j;
+            localStorage.setItem('love_quiz', JSON.stringify(quizState));
+            renderQuiz();
+            // little spark
+            sparkBurst(window.innerWidth*0.35, window.innerHeight*0.55, 16);
+          });
+          row.appendChild(b);
+        });
+
+        const fb = $('[data-feedback]', wrap);
+        if(chosen !== null){
+          if(chosen === item.a){
+            fb.textContent = item.win;
+            fb.style.color = 'rgba(27,90,62,.85)';
+          }else{
+            fb.textContent = "Close… try again, gorgeous.";
+            fb.style.color = 'rgba(136,44,71,.85)';
+          }
+        }
+        quizEl.appendChild(wrap);
+      });
+
+      const correct = quizState.answers.filter((v,i)=>v===quizData[i].a).length;
+      $('#quizResult').textContent = `Unlocked: ${correct}/${quizData.length} surprises.`;
+    }
+    renderQuiz();
+
+    $('#resetQuiz').addEventListener('click', ()=>{
+      softChime();
+      quizState = {answers: Array(quizData.length).fill(null)};
+      localStorage.setItem('love_quiz', JSON.stringify(quizState));
+      renderQuiz();
+      $('#quizResult').textContent = 'Reset—ready when you are.';
+    });
+
+    $('#unlock').addEventListener('click', ()=>{
+      softChime();
+      const correct = quizState.answers.filter((v,i)=>v===quizData[i].a).length;
+      if(correct < quizData.length){
+        openModal('Almost…', 'Answer the three questions correctly and the secret will open. I promise it’s worth it.');
+        return;
+      }
+      heartConfetti(180);
+      openModal('The secret', 'You are not a chapter in my life. You are the place where my story finally feels like home.');
+      sparkleTrailOn(2200);
+    });
+
+    // ---------- Finale & copy ----------
+    $('#finale').addEventListener('click', ()=>{
+      softChime();
+      heartConfetti(260);
+      sparkleTrailOn(2600);
+      openModal('For you, always', 'Thank you for existing. Thank you for being you. If love could be seen, it would look like the light you bring into my life.');
+    });
+
+    const copyLines = [
+      "You are safe with me.",
+      "I choose you. Again. Again. Again.",
+      "Somehow, in this huge universe I found you.",
+      "If love had a texture, it would be you.",
+      "My favorite place is your hand in mine."
+    ];
+    $('#copyLove').addEventListener('click', async ()=>{
+      softChime();
+      const line = copyLines[Math.floor(Math.random()*copyLines.length)];
+      try{
+        await navigator.clipboard.writeText(line);
+        $('#copyStatus').textContent = `Copied: “${line}”`;
+      }catch{
+        $('#copyStatus').textContent = `Copy failed. Here it is: “${line}”`;
+      }
+      sparkBurst(window.innerWidth*0.5, window.innerHeight*0.85, 16);
+    });
+
+    // ---------- Glow toggle ----------
+    let glowUp = false;
+    $('#softGlow').addEventListener('click', ()=>{
+      softChime();
+      glowUp = !glowUp;
+      document.documentElement.style.setProperty('--glow', glowUp
+        ? '0 0 0 1px rgba(214,176,106,.55), 0 22px 80px rgba(214,176,106,.18)'
+        : '0 0 0 1px rgba(214,176,106,.35), 0 18px 60px rgba(214,176,106,.15)');
+      sparkBurst(window.innerWidth*0.7, window.innerHeight*0.4, 18);
+    });
+
+    // ---------- Sparkles canvas (petals/hearts/sparkles) ----------
+    const sparkCanvas = document.getElementById('sparkles');
+    const sctx = sparkCanvas.getContext('2d');
+    let W=0,H=0, DPR=1;
+
+    function resize(){
+      DPR = window.devicePixelRatio || 1;
+      W = sparkCanvas.width = Math.floor(window.innerWidth * DPR);
+      H = sparkCanvas.height = Math.floor(window.innerHeight * DPR);
+      sparkCanvas.style.width = window.innerWidth+'px';
+      sparkCanvas.style.height = window.innerHeight+'px';
+    }
+    window.addEventListener('resize', resize, {passive:true});
+    resize();
+
+    const palette = [
+      {c:'rgba(214,176,106,.55)', glow:'rgba(214,176,106,.25)'},
+      {c:'rgba(247,198,216,.70)', glow:'rgba(247,198,216,.25)'},
+      {c:'rgba(231,220,255,.70)', glow:'rgba(231,220,255,.25)'},
+      {c:'rgba(223,247,241,.70)', glow:'rgba(223,247,241,.25)'}
+    ];
+
+    const particles = [];
+    const maxParticles = 92;
+
+    function makeParticle(kind){
+      const p = palette[Math.floor(Math.random()*palette.length)];
+      return {
+        x: Math.random()*W,
+        y: Math.random()*H,
+        r: (kind==='spark' ? (0.9+Math.random()*1.6) : (2.2+Math.random()*3.0)) * DPR,
+        vy: (kind==='petal' ? (0.12+Math.random()*0.26) : (0.05+Math.random()*0.18)) * DPR,
+        vx: (Math.random()*0.20-0.10) * DPR,
+        a: 0.25 + Math.random()*0.55,
+        rot: Math.random()*Math.PI*2,
+        vr: (Math.random()*0.012-0.006),
+        kind,
+        col: p.c,
+        glow: p.glow,
+        t: Math.random()*1000
+      };
+    }
+
+    function seed(){
+      particles.length = 0;
+      for(let i=0;i<maxParticles;i++){
+        const kind = i%3===0 ? 'petal' : (i%7===0 ? 'heart' : 'spark');
+        particles.push(makeParticle(kind));
+      }
+    }
+    seed();
+
+    function drawHeart(ctx, x, y, s){
+      ctx.beginPath();
+      const top = s*0.8;
+      ctx.moveTo(x, y + top);
+      ctx.bezierCurveTo(x - s, y, x - s*0.2, y - s*0.9, x, y - s*0.25);
+      ctx.bezierCurveTo(x + s*0.2, y - s*0.9, x + s, y, x, y + top);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    function drawPetal(ctx, x, y, s, rot){
+      ctx.save();
+      ctx.translate(x,y);
+      ctx.rotate(rot);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, s*0.7, s*1.15, 0, 0, Math.PI*2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function tick(){
+      sctx.clearRect(0,0,W,H);
+      for(const p of particles){
+        p.t += 1;
+        const drift = Math.sin(p.t*0.006) * 0.22 * DPR;
+        p.x += p.vx + drift;
+        p.y += p.vy;
+        p.rot += p.vr;
+        if(p.y > H + 20*DPR){ p.y = -20*DPR; p.x = Math.random()*W; }
+        if(p.x < -30*DPR) p.x = W + 30*DPR;
+        if(p.x > W + 30*DPR) p.x = -30*DPR;
+
+        sctx.save();
+        sctx.globalAlpha = p.a;
+
+        // glow
+        sctx.shadowBlur = 18*DPR;
+        sctx.shadowColor = p.glow;
+        sctx.fillStyle = p.col;
+
+        if(p.kind==='spark'){
+          sctx.beginPath();
+          sctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+          sctx.fill();
+        }else if(p.kind==='heart'){
+          drawHeart(sctx, p.x, p.y, p.r*2.1);
+        }else{
+          drawPetal(sctx, p.x, p.y, p.r*2.0, p.rot);
+        }
+
+        sctx.restore();
+      }
+      requestAnimationFrame(tick);
+    }
+    tick();
+
+    // ---------- Interactive spark bursts & trails ----------
+    const bursts = [];
+    function sparkBurst(cx, cy, count){
+      for(let i=0;i<count;i++){
+        bursts.push({
+          x: cx*(DPR),
+          y: cy*(DPR),
+          vx: (Math.random()*1.6-0.8) * DPR,
+          vy: (Math.random()*1.4-1.8) * DPR,
+          life: 55 + Math.random()*35,
+          r: (1.2 + Math.random()*2.4) * DPR,
+          col: palette[Math.floor(Math.random()*palette.length)].c
+        });
+      }
+    }
+
+    let trailOn = false;
+    function sparkleTrailOn(ms){
+      trailOn = true;
+      setTimeout(()=> trailOn=false, ms);
+    }
+
+    window.addEventListener('pointerdown', (e)=>{
+      if(trailOn){
+        softChime();
+      }
+    }, {passive:true});
+
+    window.addEventListener('pointermove', (e)=>{
+      if(!trailOn) return;
+      if(Math.random() < 0.35){
+        sparkBurst(e.clientX, e.clientY, 2);
+      }
+    }, {passive:true});
+
+    // draw bursts over sparkles canvas (cheap overlay)
+    function burstTick(){
+      if(bursts.length){
+        sctx.save();
+        for(let i=bursts.length-1;i>=0;i--){
+          const b = bursts[i];
+          b.life -= 1;
+          b.x += b.vx; b.y += b.vy;
+          b.vy += 0.01*DPR;
+          const a = clamp(b.life/90, 0, 1);
+          sctx.globalAlpha = a;
+          sctx.shadowBlur = 22*DPR;
+          sctx.shadowColor = 'rgba(214,176,106,.25)';
+          sctx.fillStyle = b.col;
+          sctx.beginPath();
+          sctx.arc(b.x, b.y, b.r, 0, Math.PI*2);
+          sctx.fill();
+          if(b.life <= 0) bursts.splice(i,1);
+        }
+        sctx.restore();
+      }
+      requestAnimationFrame(burstTick);
+    }
+    burstTick();
+
+    // ---------- Confetti hearts (finale) ----------
+    const conf = document.getElementById('confetti');
+    const cctx = conf.getContext('2d');
+    let CW=0,CH=0, CDPR=1;
+    function resizeC(){
+      CDPR = window.devicePixelRatio || 1;
+      CW = conf.width = Math.floor(window.innerWidth * CDPR);
+      CH = conf.height = Math.floor(window.innerHeight * CDPR);
+      conf.style.width = window.innerWidth+'px';
+      conf.style.height = window.innerHeight+'px';
+    }
+    window.addEventListener('resize', resizeC, {passive:true});
+    resizeC();
+
+    const confetti = [];
+    function heartConfetti(n){
+      for(let i=0;i<n;i++){
+        const p = palette[Math.floor(Math.random()*palette.length)];
+        confetti.push({
+          x: (Math.random()*CW),
+          y: (-20 - Math.random()*CH*0.2),
+          vx: (Math.random()*0.6-0.3) * CDPR,
+          vy: (0.9 + Math.random()*2.1) * CDPR,
+          rot: Math.random()*Math.PI*2,
+          vr: (Math.random()*0.08-0.04),
+          s: (2.4 + Math.random()*4.2) * CDPR,
+          a: 0.75 + Math.random()*0.25,
+          col: p.c,
+          glow: p.glow,
+          life: 260 + Math.random()*140
+        });
+      }
+    }
+
+    function confTick(){
+      cctx.clearRect(0,0,CW,CH);
+      for(let i=confetti.length-1;i>=0;i--){
+        const p = confetti[i];
+        p.life -= 1;
+        p.x += p.vx + Math.sin(p.y*0.008)*0.25*CDPR;
+        p.y += p.vy;
+        p.rot += p.vr;
+        const a = p.a * clamp(p.life/240, 0, 1);
+
+        cctx.save();
+        cctx.globalAlpha = a;
+        cctx.shadowBlur = 24*CDPR;
+        cctx.shadowColor = p.glow;
+        cctx.fillStyle = p.col;
+        cctx.translate(p.x, p.y);
+        cctx.rotate(p.rot);
+        // heart
+        cctx.beginPath();
+        const s = p.s;
+        cctx.moveTo(0, s*0.8);
+        cctx.bezierCurveTo(-s, 0, -s*0.2, -s*0.9, 0, -s*0.25);
+        cctx.bezierCurveTo(s*0.2, -s*0.9, s, 0, 0, s*0.8);
+        cctx.closePath();
+        cctx.fill();
+        cctx.restore();
+
+        if(p.y > CH + 30*CDPR || p.life <= 0) confetti.splice(i,1);
+      }
+      requestAnimationFrame(confTick);
+    }
+    confTick();
+
+    // ---------- Buttons that trigger magic ----------
+    $('#heartRain').addEventListener('click', ()=>{ softChime(); heartConfetti(120); sparkleTrailOn(1500); });
+
+    let sprinkleMode = false;
+    $('#sprinkle').addEventListener('click', ()=>{
+      softChime();
+      sprinkleMode = !sprinkleMode;
+      $('#sprinkle').textContent = sprinkleMode ? 'Stardust: ON' : 'Sprinkle stardust';
+      sparkleTrailOn(sprinkleMode ? 999999 : 1);
+      if(!sprinkleMode) trailOn = false;
+    });
+
+    // ---------- Gentle parallax ----------
+    window.addEventListener('scroll', ()=>{
+      const y = window.scrollY || 0;
+      document.querySelector('.bg-veil').style.transform = `translate3d(${(y*0.002)}px, ${(y*0.01)}px, 0) scale(1.03)`;
+    }, {passive:true});
+
+    // ---------- Accessibility: keyboard close modal ----------
+    window.addEventListener('keydown', (e)=>{
+      if(e.key === 'Escape' && !$('#modal').classList.contains('hidden')){
+        softChime();
+        closeModal();
+      }
+    });
+
+    // ---------- Warm start: tiny sparkle on load ----------
+    window.addEventListener('load', ()=>{
+      setTimeout(()=> sparkBurst(window.innerWidth*0.55, window.innerHeight*0.25, 18), 250);
+    });
+  </script>
+</body>
+</html>
